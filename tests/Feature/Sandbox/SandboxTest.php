@@ -170,14 +170,30 @@ it('still lets a full sandbox reset and sign out', function () {
     as_visitor('a', 'GET', '/dashboard')->assertRedirect('/');
 });
 
-it('rate-limits writes across resets', function () {
+it('rate-limits demo resets', function () {
     as_visitor('a', 'POST', '/demo/enter', ['role' => 'admin']);
 
-    foreach (range(1, 60) as $_) {
+    foreach (range(1, 6) as $_) {
         as_visitor('a', 'POST', '/demo/reset')->assertRedirect('/dashboard');
     }
 
     as_visitor('a', 'POST', '/demo/reset')->assertTooManyRequests();
+});
+
+it('rate-limits writes across resets', function () {
+    as_visitor('a', 'POST', '/demo/enter', ['role' => 'admin']);
+
+    foreach (range(1, 30) as $_) {
+        as_visitor('a', 'POST', '/demo/switch-role', ['role' => 'sales'])->assertRedirect();
+    }
+
+    as_visitor('a', 'POST', '/demo/reset')->assertRedirect('/dashboard');
+
+    foreach (range(1, 29) as $_) {
+        as_visitor('a', 'POST', '/demo/switch-role', ['role' => 'admin'])->assertRedirect();
+    }
+
+    as_visitor('a', 'POST', '/demo/switch-role', ['role' => 'sales'])->assertTooManyRequests();
 });
 
 it('accepts username and password, and rejects bad ones without leaving a sandbox', function () {

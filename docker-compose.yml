@@ -74,6 +74,6 @@ volumes:
         driver_opts:
             type: tmpfs
             device: tmpfs
-            o: 'size=128m,uid=1000,gid=1000,mode=0750'
+            o: 'size=128m,uid=1000,gid=1000,mode=0750,noexec,nosuid,nodev'
     caddy-data:
     caddy-config:

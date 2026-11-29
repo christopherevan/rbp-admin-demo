@@ -36,7 +36,9 @@ Route::middleware('sandbox')->group(function () {
 Route::middleware(['auth', 'throttle:sandbox-writes'])->group(function () {
     Route::post('logout', [EntryController::class, 'destroy'])->name('logout');
     Route::post('demo/switch-role', [EntryController::class, 'switchRole'])->name('demo.switch-role');
-    Route::post('demo/reset', ResetController::class)->name('demo.reset');
+    Route::post('demo/reset', ResetController::class)
+        ->middleware('throttle:demo-reset')
+        ->name('demo.reset');
 
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 

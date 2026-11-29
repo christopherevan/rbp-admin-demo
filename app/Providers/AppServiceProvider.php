@@ -81,6 +81,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perDay(40)->by($request->ip()),
         ]);
 
+        RateLimiter::for('demo-reset', fn (Request $request) => Limit::perMinute(6)->by($request->ip()));
+
         RateLimiter::for('quote-request', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
 
         RateLimiter::for('sandbox-writes', function (Request $request) {
